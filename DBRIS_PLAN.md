@@ -97,7 +97,7 @@ Each numbered task is a suggested work unit. The gate at the end of each milesto
 
 - [x] **M0.3** Convert printed examples into pytest assertions with expected numbers and tolerances. Include opposite vectors and the legacy zero case. Add a small deterministic fixture with hand-checkable scores.
 
-- [ ] **M0.4** Add CI for formatting, linting and tests on Linux and Windows. Run Python reference tests in a separate job using the declared Python environment. Verify commands locally where supported.
+- [x] **M0.4** Add CI for formatting, linting and tests on Linux and Windows. Run Python reference tests in a separate job using the declared Python environment. Verify commands locally where supported.
 
 **Gate** — Rust and Python coexist. A fresh checkout has documented commands. Checks actually exercise assertions. Record any platform still awaiting CI.
 
