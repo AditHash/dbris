@@ -1,53 +1,67 @@
-use navxdb::{StoreError, VectorStore};
+use dbris::VectorStore;
 
 #[test]
-fn insert_get_delete() {
-    let mut store = VectorStore::new(3).unwrap();
-    assert!(store.is_empty());
-    store.insert("python", vec![0.8, 0.2, 0.5]).unwrap();
-    assert_eq!(store.len(), 1);
-    assert_eq!(store.get("python"), Some(&[0.8, 0.2, 0.5][..]));
-    assert_eq!(store.get("missing"), None);
-    assert_eq!(store.delete("python"), Some(vec![0.8, 0.2, 0.5]));
-    assert_eq!(store.delete("python"), None);
-    assert!(store.is_empty());
+fn insert_then_get_returns_the_vector() {
+    let mut store = VectorStore::new(3);
+
+    assert!(store.insert("cat".to_string(), vec![0.9, 0.1, 0.3]));
+
+    assert_eq!(store.get("cat"), Some(&vec![0.9, 0.1, 0.3]));
 }
 
 #[test]
-fn rejects_zero_dimension() {
-    assert_eq!(VectorStore::new(0).unwrap_err(), StoreError::ZeroDimension);
+fn insert_rejects_a_vector_of_the_wrong_length() {
+    let mut store = VectorStore::new(3);
+
+    assert!(!store.insert("short".to_string(), vec![0.9, 0.1]));
+    assert!(!store.insert("long".to_string(), vec![0.9, 0.1, 0.3, 0.7]));
+
+    assert_eq!(store.get("short"), None);
+    assert_eq!(store.get("long"), None);
 }
 
 #[test]
-fn rejects_wrong_dimension() {
-    let mut store = VectorStore::new(3).unwrap();
-    assert_eq!(
-        store.insert("bad", vec![1.0, 2.0]),
-        Err(StoreError::DimensionMismatch { expected: 3, actual: 2 })
-    );
-    assert!(store.is_empty());
+fn insert_replaces_a_vector_with_the_same_id() {
+    let mut store = VectorStore::new(2);
+    store.insert("cat".to_string(), vec![0.1, 0.2]);
+
+    assert!(store.insert("cat".to_string(), vec![0.3, 0.4]));
+
+    assert_eq!(store.get("cat"), Some(&vec![0.3, 0.4]));
 }
 
 #[test]
-fn rejects_non_finite_values() {
-    let mut store = VectorStore::new(2).unwrap();
-    for invalid in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
-        assert_eq!(
-            store.insert("bad", vec![1.0, invalid]),
-            Err(StoreError::NonFiniteValue)
-        );
-    }
-    assert!(store.is_empty());
+fn rejected_insert_keeps_the_old_vector() {
+    let mut store = VectorStore::new(2);
+    store.insert("cat".to_string(), vec![0.1, 0.2]);
+
+    assert!(!store.insert("cat".to_string(), vec![0.3]));
+
+    assert_eq!(store.get("cat"), Some(&vec![0.1, 0.2]));
 }
 
 #[test]
-fn duplicate_id_does_not_replace_original() {
-    let mut store = VectorStore::new(2).unwrap();
-    store.insert("a", vec![1.0, 2.0]).unwrap();
-    assert_eq!(
-        store.insert("a", vec![3.0, 4.0]),
-        Err(StoreError::DuplicateId)
-    );
-    assert_eq!(store.get("a"), Some(&[1.0, 2.0][..]));
-    assert_eq!(store.len(), 1);
+fn get_returns_none_for_an_unknown_id() {
+    let store = VectorStore::new(2);
+
+    assert_eq!(store.get("cat"), None);
+}
+
+#[test]
+fn delete_removes_only_the_given_vector() {
+    let mut store = VectorStore::new(2);
+    store.insert("cat".to_string(), vec![0.1, 0.2]);
+    store.insert("dog".to_string(), vec![0.3, 0.4]);
+
+    assert!(store.delete("cat"));
+
+    assert_eq!(store.get("cat"), None);
+    assert_eq!(store.get("dog"), Some(&vec![0.3, 0.4]));
+}
+
+#[test]
+fn delete_returns_false_for_an_unknown_id() {
+    let mut store = VectorStore::new(2);
+
+    assert!(!store.delete("cat"));
 }

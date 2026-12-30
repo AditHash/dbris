@@ -1,5 +1,5 @@
 [package]
-name = "navxdb"
+name = "dbris"
 version = "0.1.0"
 edition = "2021"
 description = "A small educational vector database built from scratch"

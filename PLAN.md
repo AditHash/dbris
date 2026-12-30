@@ -1,13 +1,19 @@
 # Learning roadmap
 
-This is a hobby project. Implement and understand each component before adding another.
+This is a hobby project. Understand each component before adding another.
 
-- v0.1.0: In-memory vector storage, insert/get/delete, dimension validation and tests.
-- v0.2.0: Dot product, Euclidean distance, cosine similarity and exact top-k search.
-- v0.3.0: Binary file format, persistence and reload.
+- v0.1.0: Store, get and delete vectors in memory.
+- v0.2.0: Similarity and exact top-k search.
+- v0.3.0: Save to disk and load.
 - v0.4.0: Metadata and filters.
-- Later, only if interesting: approximate indexes (HNSW), write-ahead logs, crash recovery, concurrency, SIMD and benchmarks.
+- Later: HNSW, for fast approximate search.
 
-Use Rust's standard library initially. Do not replace the learning components with an existing database or ANN library. No service, UI, embedding models or Python bindings until the core works.
+Use Rust's standard library initially. Do not replace the learning components with an existing database or vector search library.
 
-Use version-only branches for active development. Start each version from the preceding completed version. Do not publish or create releases without the maintainer's approval.
+Use version-only branches for active development. Start each version from the preceding completed version.
+
+## v0.1.0 lessons
+
+- [ ] Lesson 1: `insert`, rejecting vectors of the wrong length
+- [ ] Lesson 2: `get`
+- [ ] Lesson 3: `delete`

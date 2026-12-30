@@ -1,30 +1,17 @@
-# NavXDB
+# DBris
 
 A hobby project for learning how vector databases work by building one from scratch in Rust. Not intended for production.
 
-## v0.1.0 — In-memory vector store
+DBris was previously called NavXDB. It restarted from an empty Rust crate, and the earlier Python and Rust versions remain in Git history.
 
-The first learning milestone stores fixed-dimensional vectors in a Rust HashMap. It supports insertion, lookup, deletion and counting, with no external dependencies.
+## Status
 
-```rust
-use navxdb::VectorStore;
+v0.1.0 stores, gets and deletes vectors in memory. There is no search yet, and data is lost when the program exits. See [PLAN.md](PLAN.md) for the roadmap.
 
-let mut db = VectorStore::new(3).unwrap();
-db.insert("python", vec![0.8, 0.2, 0.5]).unwrap();
-assert_eq!(db.get("python"), Some(&[0.8, 0.2, 0.5][..]));
-```
+## Run the tests
 
-Duplicate IDs, zero dimensions, dimension mismatches and non-finite values are rejected. Data is lost when the process exits. There is no similarity search or persistence yet.
-
-## Run locally
-
-Install Rust using rustup, then run:
+Install Rust using [rustup](https://rustup.rs), then run:
 
 ```sh
 cargo test
-cargo run --example basic
 ```
-
-See [PLAN.md](PLAN.md) for the learning sequence. The previous Python cosine similarity prototype is preserved on the original branch and in Git history.
-
-The Rust code has been committed; test execution has not yet been verified.
