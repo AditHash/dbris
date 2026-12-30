@@ -13,7 +13,7 @@ DBris is a learning project, not a commercial product. The maintainer is a Pytho
 
 ## Rules
 
-- Read PLAN.md and stay on the current version branch.
+- Read DBRIS_PLAN.md and stay on the current version branch.
 - Prefer readable Rust and the standard library. Do not optimize early, add dependencies or start future milestones.
 - Report exactly what was and was not run.
 - Show the diff and ask before committing or pushing. Do not publish, merge, force-push or delete branches without authorization.
