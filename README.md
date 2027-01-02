@@ -66,6 +66,16 @@ Each [`VectorStore`](src/store.rs) holds a fixed dimension and a `HashMap<String
 
 The [integration tests](tests/store.rs) cover successful writes, invalid dimensions, replacement, missing IDs, and deletion without disturbing other entries.
 
+## Run the checks
+
+GitHub runs these on Linux and Windows for every push and pull request. Run them from the repository root.
+
+```sh
+cargo test
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
 ## Roadmap
 
 | Version | Goal | Status |
@@ -76,7 +86,7 @@ The [integration tests](tests/store.rs) cover successful writes, invalid dimensi
 | v0.4.0 | Attach metadata and filter results | Planned |
 | Later | Explore approximate nearest-neighbor search with HNSW | Planned |
 
-See [PLAN.md](PLAN.md) for the learning sequence. DBris is an educational project and is not ready for production use.
+See [DBRIS_PLAN.md](DBRIS_PLAN.md) for the detailed plan and [docs/progress.md](docs/progress.md) for what is finished and how it was checked. DBris is an educational project and is not ready for production use.
 
 ## Project history
 
